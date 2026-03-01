@@ -1,0 +1,6 @@
+services:
+  gotenberg:
+    image: gotenberg/gotenberg:8
+    environment:
+        API_PORT: 3001
+
