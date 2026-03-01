@@ -1,0 +1,2 @@
+# Rails pdf generation with Gotenberg
+RailsとGotenbergでRailsのHTMLページをPDFにするサンプルコードです
