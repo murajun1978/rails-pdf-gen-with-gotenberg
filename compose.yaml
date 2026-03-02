@@ -4,3 +4,15 @@ services:
     environment:
         API_PORT: 3001
 
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:8080"
+    depends_on:
+      - gotenberg
+    environment:
+      GOTELBERG_API_URL: http://gotenberg:3001
+      SECRET_KEY_BASE: dummy_secret_key_base_for_production
+

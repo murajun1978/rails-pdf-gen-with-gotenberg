@@ -69,9 +69,14 @@ USER 1000:1000
 COPY --chown=rails:rails --from=build "${BUNDLE_PATH}" "${BUNDLE_PATH}"
 COPY --chown=rails:rails --from=build /rails /rails
 
+# Thruster config
+COPY --chown=rails:rails thrust.toml /rails/.thrust.toml
+
 # Entrypoint prepares the database.
 ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 
 # Start server via Thruster by default, this can be overwritten at runtime
-EXPOSE 80
-CMD ["./bin/thrust", "./bin/rails", "server"]
+EXPOSE 8080
+ENV PORT=8080
+ENV THRUSTER_PORT=8080
+CMD ["./bin/rails", "server"]
