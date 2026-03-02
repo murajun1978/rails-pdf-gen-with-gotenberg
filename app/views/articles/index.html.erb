@@ -1,0 +1,16 @@
+<h1>記事一覧</h1>
+
+<%= link_to "新しい記事を作成", new_article_path, class: "button" %>
+
+<% if @articles.any? %>
+  <ul>
+    <% @articles.each do |article| %>
+      <li>
+        <%= link_to article.title, article %>
+        <small>(<%= l article.created_at, format: :short %>)</small>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>まだ記事がありません。</p>
+<% end %>

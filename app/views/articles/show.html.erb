@@ -1,0 +1,11 @@
+<h1><%= @article.title %></h1>
+
+<small>作成日：<%= l @article.created_at, format: :long %></small>
+
+<div class="article-body">
+  <%= simple_format @article.body %>
+</div>
+
+<%= link_to "編集", edit_article_path(@article) %>
+ | 
+<%= link_to "一覧へ戻る", articles_path %>

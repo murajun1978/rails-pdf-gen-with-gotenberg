@@ -1,0 +1,19 @@
+<h1>新しい記事を作成</h1>
+
+<%= form_with model: @article, local: true do |form| %>
+  <div>
+    <%= form.label :title %>
+    <%= form.text_field :title, style: "width: 100%" %>
+  </div>
+
+  <div>
+    <%= form.label :body %>
+    <%= form.text_area :body, rows: 20, style: "width: 100%" %>
+  </div>
+
+  <div>
+    <%= form.submit "作成" %>
+  </div>
+<% end %>
+
+<%= link_to "一覧へ戻る", articles_path %>
